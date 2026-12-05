@@ -95,6 +95,31 @@ const engineeringSteps = [
 				<p class="engineering-note">코드 변경이 요청·데이터·인프라 흐름에 미치는 영향을 확인하고, 실행 결과를 근거로 다음 조치를 결정합니다.</p>
 			</section>
 
+			<section class="collaboration-section" aria-labelledby="collaboration-title">
+				<div class="section-heading">
+					<p class="eyebrow">HUMAN–COMMANDER–WORKER</p>
+					<h2 id="collaboration-title">AI 에이전트와 함께 개발하는 방식</h2>
+				</div>
+				<p class="collaboration-summary">개발자의 본질은 문제 해결입니다. 사람과 AI 에이전트가 각자의 강점을 활용하고 서로의 한계를 보완하는 방식으로 개발합니다.</p>
+				<div class="collaboration-flow" role="group" aria-label="Human, Commander Agent, Worker Agent가 서로 의견과 실행 결과를 주고받는 협업 구조">
+					<article class="collaboration-node">
+						<h3>Human</h3>
+						<p>전략 설정·문제 정의·결과 판단</p>
+					</article>
+					<span class="collaboration-connector" aria-hidden="true">↔</span>
+					<article class="collaboration-node">
+						<h3>Commander Agent</h3>
+						<p>의도 정리·전술 수립·결과 분석</p>
+					</article>
+					<span class="collaboration-connector" aria-hidden="true">↔</span>
+					<article class="collaboration-node">
+						<h3>Worker Agent</h3>
+						<p>구현·실험·실행 결과 보고</p>
+					</article>
+				</div>
+				<a class="collaboration-post" href="/blog/ai-agent-era-developer-collaboration/">AI 에이전트 시대, 개발자의 본질과 협업 방식 <span aria-hidden="true">→</span></a>
+			</section>
+
 			<TechnicalExperience />
 
 		</main>
@@ -126,10 +151,24 @@ const engineeringSteps = [
 	.step-number { margin: 0 0 0.75rem; color: var(--link); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; }
 	.experience-card a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 	.button:focus-visible, .experience-card a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+	.collaboration-section { margin: 3.5rem 0; padding: 1.25rem; border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); }
+	.collaboration-section .section-heading { margin-bottom: 0.75rem; }
+	.collaboration-summary { max-width: 66ch; margin: 0; line-height: 1.75; }
+	.collaboration-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 0.65rem; margin: 1.25rem 0; }
+	.collaboration-node { min-width: 0; padding: 0.9rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); text-align: center; }
+	.collaboration-node h3 { margin: 0 0 0.5rem; font-size: 1rem; overflow-wrap: anywhere; }
+	.collaboration-node p { margin: 0; color: var(--text); font-size: 0.9rem; line-height: 1.55; }
+	.collaboration-connector { align-self: center; color: var(--link); font-size: 1.35rem; font-weight: 700; }
+	.collaboration-post { display: inline-block; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+	.collaboration-post:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 	@media (prefers-color-scheme: dark) { .button-primary { color: #0d1117; } }
 	@media (max-width: 700px) {
 		.hero h1 .hero-title-role { white-space: nowrap; }
 		.experience-grid { grid-template-columns: 1fr; }
 	}
 	@media (max-width: 600px) { .engineering-grid { grid-template-columns: 1fr; } }
+	@media (max-width: 600px) {
+		.collaboration-flow { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+		.collaboration-connector { justify-self: center; transform: rotate(90deg); line-height: 1; }
+	}
 </style>
