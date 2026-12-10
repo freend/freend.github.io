@@ -33,10 +33,34 @@ const representativeExperience = [
 ];
 
 const engineeringSteps = [
-	{ title: '문제를 구체화합니다', body: '요청 실패와 운영 맥락을 살펴 재현 조건과 완료 기준을 정합니다.' },
-	{ title: '구조와 영향 범위를 파악합니다', body: 'AWS 리소스 참조, Kubernetes 요청 경로, 데이터 흐름을 따라 변경 지점을 좁힙니다.' },
-	{ title: '구현하고 반복 작업을 자동화합니다', body: '서비스 로직을 구현하고, 반복되는 인프라·서버 설정은 Terraform과 Ansible로 코드화합니다.' },
-	{ title: '실행 결과를 검증하고 운영합니다', body: 'plan·diff와 테스트·실행 결과를 확인하고, 배포 뒤 readiness와 서비스 상태를 살핍니다.' },
+	{
+		title: '문제를 구체화합니다',
+		body: '요청 실패와 운영 맥락을 살펴 재현 조건과 완료 기준을 정합니다.',
+		caseTitle: '[Cloud Native] 정상인 Kubernetes에서 503을 반환한 NGINX Gateway Fabric (후속 업데이트 포함)',
+		caseHref: '/blog/nginx-gateway-fabric-503/',
+		caseReason: '정상인 Pod·Endpoint와 외부 503을 구분해 장애 응답 계층을 좁힌 사례',
+	},
+	{
+		title: '구조와 영향 범위를 파악합니다',
+		body: 'AWS 리소스 참조, Kubernetes 요청 경로, 데이터 흐름을 따라 변경 지점을 좁힙니다.',
+		caseTitle: 'Pod는 살아 있는데 API는 실패한다 — Kubernetes 환경에서의 JVM OOM 대응',
+		caseHref: '/blog/kubernetes-jvm-oom-recovery/',
+		caseReason: 'JVM Heap OOM과 Kubernetes OOMKilled, Probe의 감지 범위를 구분한 사례',
+	},
+	{
+		title: '구현하고 반복 작업을 자동화합니다',
+		body: '서비스 로직을 구현하고, 반복되는 인프라·서버 설정은 Terraform과 Ansible로 코드화합니다.',
+		caseTitle: '확정된 배포 정보로 CI/CD 요청을 반복 가능하게 만들기',
+		caseHref: '/blog/ai-assisted-cicd-handoff-workflow-part-2/',
+		caseReason: '사람이 확정한 배포 정보를 재사용 가능한 Terraform·CI/CD 준비 흐름에 연결한 사례',
+	},
+	{
+		title: '실행 결과를 검증하고 운영합니다',
+		body: 'plan·diff와 테스트·실행 결과를 확인하고, 배포 뒤 readiness와 서비스 상태를 살핍니다.',
+		caseTitle: '[Observability] 500 에러를 Loki로 추적해 Qdrant timeout을 확인한 과정',
+		caseHref: '/blog/qdrant-timeout-observability/',
+		caseReason: '로그로 의존성 timeout을 확인하고 변경 전후의 결과를 비교한 사례',
+	},
 ];
 ---
 
@@ -89,6 +113,7 @@ const engineeringSteps = [
 							<p class="step-number">0{index + 1}</p>
 							<h3>{step.title}</h3>
 							<p>{step.body}</p>
+							<p class="engineering-case"><a href={step.caseHref}>{step.caseTitle.slice(0, step.caseTitle.lastIndexOf(' '))}{' '}<span class="link-ending">{step.caseTitle.slice(step.caseTitle.lastIndexOf(' ') + 1)}<span aria-hidden="true"> →</span></span></a><span>{step.caseReason}</span></p>
 						</article>
 					))}
 				</div>
@@ -149,6 +174,10 @@ const engineeringSteps = [
 	.engineering-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 	.engineering-step { min-width: 0; padding: 1.2rem; border: 1px solid var(--border); border-top: 2px solid var(--link); border-radius: 8px; background: var(--code-bg); }
 	.step-number { margin: 0 0 0.75rem; color: var(--link); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; }
+	.engineering-case { display: grid; gap: 0.25rem; margin: 0.9rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.9rem; line-height: 1.55; }
+	.engineering-case a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+	.engineering-case .link-ending { white-space: nowrap; }
+	.engineering-case > span { color: #656d76; font-size: 0.84rem; }
 	.experience-card a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 	.button:focus-visible, .experience-card a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 	.collaboration-section { margin: 3.5rem 0; padding: 1.25rem; border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); }

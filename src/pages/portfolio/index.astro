@@ -12,8 +12,10 @@ const projects = [
 		id: 'cloudatlas',
 		name: 'CloudAtlas',
 		tagline: 'Cloud Infrastructure · Graph Visualization',
-		participation: '개발 100%',
-		description: 'AWS 리소스와 연결 관계를 그래프로 시각화해 복잡한 인프라 구조를 탐색하는 개인 프로젝트입니다.',
+		scope: '개인 프로젝트',
+		role: '요구사항·완료 기준·설계 방향 결정, Agent 결과 검토·최종 판단',
+		description: 'AWS 콘솔에서 여러 리소스 화면을 오가며 연결 관계를 파악해야 하는 불편함을 줄이기 위해 시작한 개인 프로젝트입니다. 리소스와 의존 관계를 그래프로 탐색하도록 구현했으며, 공개 데모에는 합성 AWS 샘플 데이터를 사용합니다.',
+		evidence: 'Python·프런트엔드 테스트, TypeScript 검사, 정적 빌드와 브라우저 탐색 동작을 확인했습니다.',
 		features: ['AWS 리소스 정보 수집과 관계 모델링', '연결 구조의 인터랙티브 그래프 시각화', '리소스 검색·선택과 상세 정보 탐색'],
 		badges: [
 			badge('Python', 'https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54'),
@@ -30,8 +32,10 @@ const projects = [
 		id: 'collect-dashboard',
 		name: 'Collect Dashboard',
 		tagline: 'Data Platform · Full-stack',
-		participation: '개발 100%',
-		description: '분산된 데이터 수집 현황을 통합하고 시각화해 도메인별 결과와 추세를 확인할 수 있도록 만든 프로젝트입니다.',
+		scope: '',
+		role: '요구사항·설계 판단·결과 검증',
+		description: '도메인별 저장소를 따로 조회·취합하던 수집 현황을 통계 API에서 통합해 대시보드의 요약과 추이로 제공했습니다.',
+		evidence: 'pytest와 HTTPX AsyncClient 테스트로 캐시 hit/miss·TTL·당일 통계 병합과 API 응답을 확인했습니다.',
 		features: ['여러 데이터 저장소의 통계 집계', '통계 API와 웹 대시보드의 역할 분리', '도메인별 수집 현황 및 추세 시각화'],
 		badges: [
 			badge('Python', 'https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54'),
@@ -52,8 +56,10 @@ const projects = [
 		id: 'local-ai-extraction',
 		name: 'Local AI Extraction',
 		tagline: 'Local AI · Vision Extraction',
-		participation: '개발 100%',
-		description: '화면에 표시된 정보를 직접 입력하는 번거로움을 줄이기 위해 로컬 비전 언어 모델을 활용한 정보 추출을 실험했습니다. Linux GPU 환경에 추론 시스템을 구성하고, 이미지와 영상의 시각 정보를 구조화된 데이터로 변환하는 기능을 개발했습니다.',
+		scope: '',
+		role: '요구사항·설계 판단·결과 검증',
+		description: '화면의 거래 정보를 직접 입력하는 과정을 줄이기 위해 로컬 VLM 추출을 실험했습니다. Linux GPU의 추론 서버와 FastAPI를 연결해 이미지·영상에서 구조화된 JSON을 반환하도록 구현했습니다.',
+		evidence: 'pytest와 FastAPI TestClient로 입력 경계, 프레임 처리, JSON 파싱과 응답 구조를 확인했습니다.',
 		features: ['Linux GPU 기반 로컬 VLM 추론', '이미지 입력 검증과 영상 프레임 전처리', '추론 응답 파싱 및 JSON 구조화'],
 		badges: [
 			badge('Linux', 'https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black'),
@@ -71,8 +77,10 @@ const projects = [
 		id: 'whoola',
 		name: 'Whoola',
 		tagline: 'Prepaid Telecom · Full-stack',
-		participation: '개발 100% · 공동 사업 기획',
-		description: '친구와 구상한 해외 선불 통신 요금제 판매 사업을 상품 조회와 결제, 주문 처리까지 갖춘 웹서비스로 구현했습니다.',
+		scope: '사업 공동 기획 · 서비스 구현 담당',
+		role: 'Spring API와 Express Renderer 직접 구현',
+		description: '친구와 공동 기획한 해외 선불 통신 요금제 판매 사업을 상품 조회부터 결제·주문 처리와 결과 확인까지 이어지는 웹서비스로 구현했습니다.',
+		evidence: 'API 테스트에서 거래 중복·통화·가격·포인트 조건과 구매 응답 처리를 확인했습니다.',
 		features: ['요금제 조회부터 구매 결과 확인까지의 흐름', 'PayPal 결제·가격·포인트 검증과 주문 처리', '외부 상품 공급 API 연동 및 주문 결과 처리'],
 		badges: [
 			badge('Java', 'https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white'),
@@ -93,8 +101,10 @@ const projects = [
 		id: 'aws-infrastructure-as-code',
 		name: 'AWS Infrastructure as Code',
 		tagline: 'Cloud Infrastructure · IaC · CI/CD',
-		participation: '직접 설계·구축·관리',
-		description: 'CI/CD와 AWS 리소스를 관리하면서 반복적인 콘솔 작업을 줄이기 위해 Terraform을 도입했습니다. 이후 서비스와 배포 정책에 맞춰 AWS 인프라 및 CI/CD 관련 리소스를 코드로 구성하고 관리했습니다.',
+		scope: '회사 AWS 인프라·CI/CD',
+		role: 'Terraform 도입, 인프라 설계·구축·운영',
+		description: '콘솔에서 반복 구성하던 CI/CD와 AWS 인프라를 Terraform 코드로 관리했습니다. 기존 AWS 리소스 약 320개를 코드와 State에 편입하고 최종 plan에서 Add·Change·Destroy 모두 0건을 확인했습니다.',
+		evidence: '',
 		features: ['Terraform 기반 AWS 인프라 및 CI/CD 리소스 구성', 'CodePipeline·CodeBuild·ECR 등 배포 관련 리소스 관리', 'Terraform 변경사항과 State를 확인하며 인프라 운영'],
 		badges: [
 			badge('Terraform', 'https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white'),
@@ -111,8 +121,10 @@ const projects = [
 		id: 'kubernetes-platform-engineering',
 		name: 'Kubernetes Platform Engineering',
 		tagline: 'Kubernetes · Container Platform',
-		participation: '직접 설계·구축·관리',
-		description: '회사의 배포·운영 정책에 맞춰 Kubernetes 플랫폼을 구축하고 운영했습니다. 애플리케이션 배포와 서비스 라우팅부터 워크로드에 따른 노드 관리, 메트릭·로그 수집까지 플랫폼 운영의 각 영역을 담당했습니다.',
+		scope: '회사 EKS 배포·운영 플랫폼',
+		role: '워크로드·Gateway API 구성과 배포·운영 정책 관리',
+		description: '서비스별 실행 상태와 외부 요청 경로를 함께 운영할 수 있도록 회사 EKS 플랫폼에 Deployment·Service·HTTPRoute와 공용 Gateway 구성을 관리했습니다.',
+		evidence: 'API 매니페스트에서 Pod label, Service selector, HTTPRoute backend의 연결을 확인했습니다.',
 		features: ['Deployment·Service·Gateway API 기반 배포와 라우팅, Probe·리소스·설정 관리', 'Karpenter와 SQS·EventBridge를 활용한 노드 수명주기 및 중단 이벤트 관련 구성', 'Prometheus·Loki·Alloy 기반 메트릭·로그 수집과 Helm 설정 관리'],
 		badges: [
 			badge('Kubernetes', 'https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white'),
@@ -137,8 +149,10 @@ const projects = [
 		id: 'cross-database-data-synchronization',
 		name: 'Cross-Database Data Synchronization',
 		tagline: 'Data Engineering · Event Streaming',
-		participation: '직접 설계·구축·관리',
-		description: 'AWS RDS용 JDBC Source Connector와 Kafka를 구성하고, ksqlDB CTAS로 제품 목록 필드를 변환해 Elasticsearch Sink로 전달하는 데이터 파이프라인입니다.',
+		scope: 'RDS → Kafka → Elasticsearch 데이터 파이프라인',
+		role: 'Kafka·ksqlDB 파이프라인 설계·구축·관리',
+		description: '검색 저장소에서 쓸 제품 목록 필드가 RDS에서는 문자열로 저장되어 있었습니다. Kafka Connect와 ksqlDB CTAS로 문자열을 배열·맵 구조로 변환해 Elasticsearch Sink로 전달하도록 구성했습니다.',
+		evidence: '',
 		features: ['JDBC Source Connector로 AWS RDS 연결', 'ksqlDB CTAS로 product_list·spec_list 문자열을 배열·맵 구조로 변환', '결과 토픽을 구독하는 Elasticsearch Sink Connector 구성'],
 		badges: [
 			badge('Apache Kafka', 'https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white'),
@@ -155,8 +169,10 @@ const projects = [
 		id: 'server-configuration-automation',
 		name: 'Server Configuration Automation',
 		tagline: 'Ansible · Multi-Cloud Operations',
-		participation: '직접 설계·구축·관리',
-		description: 'AWS와 GCP의 서버를 동적으로 찾아 에이전트 설치와 런타임 설정을 관리하는 Ansible 자동화 구성을 만들었습니다.',
+		scope: 'AWS·GCP 서버 구성 자동화',
+		role: '요구사항·설계 판단·결과 검증',
+		description: 'AWS EC2와 GCP Compute Engine의 에이전트·런타임 설정을 반복 적용할 수 있도록 Dynamic Inventory와 Ansible Playbook으로 구성했습니다.',
+		evidence: 'README에 Inventory 확인, --syntax-check와 --limit 대상 확인 절차를 정리했습니다.',
 		features: ['AWS·GCP Dynamic Inventory 구성', 'CloudWatch·SSM·Ops Agent 설치 Playbook', 'Python 환경과 IAM 관련 서버 설정 자동화'],
 		badges: [
 			badge('Ansible', 'https://img.shields.io/badge/Ansible-EE0000?style=for-the-badge&logo=ansible&logoColor=white'),
@@ -173,8 +189,10 @@ const projects = [
 		id: 'dart-data-collection',
 		name: 'DART Data Collection',
 		tagline: 'Data Engineering · Backend',
-		participation: '스크래핑 100% · API 일부 참여(10–20%)',
-		description: 'DART 공식 API로 제공되는 기업정보·재무정보·공시목록 수집에 일부 참여하고, API에서 제공하지 않는 외감기업의 재무정보와 관련 공시보고서를 DART 공시 페이지에서 찾아 파싱하는 별도 시스템을 설계·구현했습니다.',
+		scope: '스크래핑 시스템 전체 · Open DART API 프로젝트 일부(약 10–20%)',
+		role: '외감기업 재무정보·공시 수집 경로 설계·구현',
+		description: 'Open DART API가 제공하지 않는 외감기업 재무정보와 공시보고서는 DART 페이지에서 찾아 수집하는 별도 시스템을 설계·구현했습니다. Open DART API 수집 프로젝트의 일부 기능에도 참여했습니다.',
+		evidence: '',
 		features: ['Open DART API 기반 기업정보·재무정보·공시목록 수집 프로젝트 일부 기능 개발 참여', 'API 미제공 외감기업의 공시목록에서 재무정보와 관련 공시보고서 확인·선별', 'DART 공시 페이지에서 외감기업 재무정보와 관련 공시보고서 파싱·수집'],
 		badges: [
 			badge('Python', 'https://img.shields.io/badge/Python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54'),
@@ -189,6 +207,23 @@ const projects = [
 		blogLink: null,
 	},
 ];
+
+const defaultProjectOrder = [
+	'aws-infrastructure-as-code',
+	'kubernetes-platform-engineering',
+	'cross-database-data-synchronization',
+	'server-configuration-automation',
+	'dart-data-collection',
+	'cloudatlas',
+	'local-ai-extraction',
+	'collect-dashboard',
+	'whoola',
+];
+
+const defaultProjects = defaultProjectOrder.flatMap((id) => {
+	const project = projects.find((item) => item.id === id);
+	return project ? [project] : [];
+});
 
 type AgentInvolvement = 'Full' | 'Partial' | 'None';
 
@@ -237,7 +272,7 @@ const focusOptions = [
 ] as const;
 
 const projectPriorities = {
-	all: projects.map(({ id }) => id),
+	all: defaultProjectOrder,
 	platform: [
 		'cloudatlas',
 		'aws-infrastructure-as-code',
@@ -309,9 +344,13 @@ const projectPriorities = {
 			.project-heading > div { min-width: 0; }
 			.project-card h2 { margin: 0; border: 0; padding: 0; font-size: 1.45rem; }
 			.project-tagline { margin: 0.25rem 0 0; color: #656d76; font-weight: 600; }
-			.participation { margin: 0; color: #656d76; font-size: 0.85rem; white-space: nowrap; }
+			.project-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.75rem 0; color: #656d76; font-size: 0.84rem; line-height: 1.5; }
+			.project-meta > div { display: flex; flex-wrap: wrap; gap: 0.15rem 0.4rem; }
+			.project-meta dt { color: var(--text); font-weight: 600; }
+			.project-meta dd { margin: 0; }
 			.agent-badge { display: inline-flex; width: fit-content; align-items: center; padding: 0.16rem 0.48rem; border: 1px solid var(--border); border-radius: 999px; background: var(--code-bg); color: var(--text); font-size: 0.7rem; font-weight: 600; line-height: 1.35; white-space: nowrap; }
 			.project-description { max-width: 760px; margin: 0.9rem 0; line-height: 1.7; }
+			.project-evidence { margin: 0.75rem 0 0; padding-left: 0.75rem; border-left: 2px solid var(--border); color: #656d76; font-size: 0.88rem; line-height: 1.6; }
 			.project-card h3 { margin: 1rem 0 0.35rem; font-size: 0.95rem; }
 			.feature-list { display: flex; flex-wrap: wrap; gap: 0.15rem 1.5rem; margin: 0; padding-left: 1.15rem; }
 			.feature-list li { margin: 0.15rem 0; }
@@ -336,6 +375,7 @@ const projectPriorities = {
 			.ai-agent-legend-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.55rem; }
 			.ai-agent-mode { color: #656d76; font-size: 0.82rem; font-weight: 600; }
 			.ai-agent-legend-item p { margin: 0.45rem 0 0; font-size: 0.84rem; line-height: 1.55; }
+			.ai-agent-legend-note { margin: 0.85rem 0 0; color: #656d76; font-size: 0.84rem; line-height: 1.55; }
 			@media (max-width: 600px) {
 				.project-card { padding: 1rem; }
 				.project-heading { align-items: flex-start; }
@@ -372,6 +412,7 @@ const projectPriorities = {
 						</div>
 					))}
 				</div>
+				<p class="ai-agent-legend-note">Agent · Full / Partial / None은 구현에 AI가 개입한 수준입니다. 프로젝트 담당 범위나 본인 코드 작성 비율을 뜻하지 않습니다.</p>
 			</section>
 			<div
 				class="portfolio-controls"
@@ -396,9 +437,10 @@ const projectPriorities = {
 				</div>
 			</div>
 			<section class="project-list" aria-label="프로젝트 목록">
-				{projects.map((project, index) => (
+				{defaultProjects.map((project, index) => (
 					<>
-					{index === 4 && <h2 class="project-group-heading" data-project-group-heading>Infrastructure &amp; Data Engineering</h2>}
+					{index === 0 && <h2 class="project-group-heading" data-project-group-heading="core">Core Engineering Experience</h2>}
+					{index === 5 && <h2 class="project-group-heading" data-project-group-heading="product">Product &amp; AI Engineering</h2>}
 					<article class="project-card" data-project-id={project.id}>
 						<div class="project-heading">
 							<div>
@@ -412,9 +454,13 @@ const projectPriorities = {
 									))}
 								</nav>
 							</div>
-							<p class="participation">{project.participation}</p>
 						</div>
+						<dl class="project-meta">
+							{project.scope && <div><dt>프로젝트 담당 범위</dt><dd>{project.scope}</dd></div>}
+							<div><dt>본인 역할</dt><dd>{project.role}</dd></div>
+						</dl>
 						<p class="project-description">{project.description}</p>
+						{project.evidence && <p class="project-evidence">{project.evidence}</p>}
 						<h3>핵심 구현</h3>
 						<ul class="feature-list">{project.features.map((feature) => <li>{feature}</li>)}</ul>
 						<h3>주요 기술</h3>
@@ -436,7 +482,9 @@ const projectPriorities = {
 		const focusValues = new Set(buttons.map((button) => button.dataset.focus));
 		const cards = Array.from(projectList.querySelectorAll('[data-project-id]'));
 		const cardsById = new Map(cards.map((card) => [card.dataset.projectId, card]));
-		const groupHeading = projectList.querySelector('[data-project-group-heading]');
+		const groupHeadings = Array.from(projectList.querySelectorAll('[data-project-group-heading]'));
+		const coreHeading = projectList.querySelector('[data-project-group-heading="core"]');
+		const productHeading = projectList.querySelector('[data-project-group-heading="product"]');
 		const copyButton = controls.querySelector('[data-copy-link]');
 		const copyFeedback = controls.querySelector('[data-copy-feedback]');
 
@@ -461,10 +509,11 @@ const projectPriorities = {
 				if (!includedCards.has(card)) orderedCards.push(card);
 			});
 
-			if (groupHeading) groupHeading.remove();
+			groupHeadings.forEach((heading) => heading.remove());
 			orderedCards.forEach((card) => projectList.append(card));
-			if (normalizedFocus === 'all' && groupHeading && orderedCards[4]) {
-				projectList.insertBefore(groupHeading, orderedCards[4]);
+			if (normalizedFocus === 'all') {
+				if (coreHeading && orderedCards[0]) projectList.insertBefore(coreHeading, orderedCards[0]);
+				if (productHeading && orderedCards[5]) projectList.insertBefore(productHeading, orderedCards[5]);
 			}
 
 			buttons.forEach((button) => {
